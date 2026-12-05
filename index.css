@@ -1,0 +1,459 @@
+@import "tailwindcss";
+
+/* Two typefaces, self-hosted: Fraunces (display) and Geist (interface). */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-obsidian: #070708;
+  --color-ink: #100f0e;
+  --color-bone: #ece7db;
+  --color-dust: #a19b8d;
+  --color-ember: #ff4d1f;
+  --color-lichen: #d2f25a;
+  --color-orchid: #c8a2ff;
+  --color-amber: #ffc46b;
+  --color-accent: var(--accent);
+
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+:root {
+  --accent: #ff4d1f;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-obsidian);
+  scrollbar-width: thin;
+  scrollbar-color: #2a2826 transparent;
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+html.is-locked {
+  overflow: hidden;
+}
+body {
+  background: var(--color-obsidian);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: var(--accent);
+  color: var(--color-obsidian);
+}
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+em,
+i {
+  font-style: italic;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Component classes live in the components layer so utilities can still override them. */
+@layer components {
+/* ---------- type helpers ---------- */
+.font-display {
+  font-optical-sizing: auto;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-dust);
+  font-weight: 450;
+}
+.outline-type {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--color-bone) 55%, transparent);
+}
+.text-shade {
+  text-shadow: 0 0 2.2rem rgb(7 7 8 / 0.95), 0 0 0.6rem rgb(7 7 8 / 0.7);
+}
+
+/* SplitText line masks: keep descenders and italic overhang */
+.split-line-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
+}
+
+/* ---------- skip link ---------- */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 200;
+  padding: 0.7rem 1rem;
+  background: var(--color-bone);
+  color: var(--color-obsidian);
+  font-size: 0.8rem;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.4rem;
+  border: 1px solid color-mix(in oklab, var(--color-bone) 30%, transparent);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-bone);
+  overflow: hidden;
+  cursor: pointer;
+  background: rgb(7 7 8 / 0.35);
+  transition: color 0.5s var(--ease-expo), border-color 0.5s var(--ease-expo);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--accent);
+  border-radius: inherit;
+  transform: translateY(102%);
+  transition: transform 0.65s var(--ease-expo);
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--color-obsidian);
+  border-color: var(--accent);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: none;
+}
+.btn-dot {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--color-obsidian);
+  transition: background 0.5s var(--ease-expo), color 0.5s var(--ease-expo), transform 0.65s var(--ease-expo);
+}
+.btn:hover .btn-dot,
+.btn:focus-visible .btn-dot {
+  background: var(--color-obsidian);
+  color: var(--accent);
+  transform: rotate(90deg);
+}
+
+/* label that rolls over on hover */
+.roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.roll > span {
+  display: block;
+  transition: transform 0.6s var(--ease-expo);
+}
+.roll > span + span {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+:is(a, button):is(:hover, :focus-visible) .roll > span {
+  transform: translateY(-100%);
+}
+
+/* underline that draws itself */
+.link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+  transition: color 0.4s;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-expo);
+}
+.link:hover,
+.link:focus-visible {
+  color: var(--accent);
+}
+.link:hover::after,
+.link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- cursor companion ---------- */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid color-mix(in oklab, var(--color-bone) 55%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: width 0.45s var(--ease-expo), height 0.45s var(--ease-expo), background 0.35s, border-color 0.35s,
+    opacity 0.3s;
+}
+.cursor.is-active {
+  width: 56px;
+  height: 56px;
+  border-color: var(--accent);
+}
+.cursor.has-label {
+  width: 78px;
+  height: 78px;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.cursor span {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-obsidian);
+}
+
+/* ---------- index (menu) ---------- */
+.menu {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.5s, visibility 0s 0.5s;
+}
+.menu.is-open {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+.menu-item {
+  overflow: hidden;
+}
+.menu-item > a {
+  transform: translateY(115%);
+  transition: transform 0.9s var(--ease-expo);
+  transition-delay: 0s;
+}
+.menu.is-open .menu-item > a {
+  transform: none;
+  transition-delay: calc(var(--i) * 55ms + 80ms);
+}
+.burger {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid color-mix(in oklab, var(--color-bone) 30%, transparent);
+  border-radius: 50%;
+  transition: border-color 0.4s, background 0.4s;
+}
+.burger::before,
+.burger::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.9rem;
+  height: 1px;
+  background: var(--color-bone);
+  transition: transform 0.6s var(--ease-expo);
+}
+.burger::before {
+  transform: translate(-50%, -3px);
+}
+.burger::after {
+  transform: translate(-50%, 3px);
+}
+button:hover .burger {
+  border-color: var(--accent);
+}
+[aria-expanded="true"] .burger::before {
+  transform: translate(-50%, 0) rotate(45deg);
+}
+[aria-expanded="true"] .burger::after {
+  transform: translate(-50%, 0) rotate(-45deg);
+}
+.chapter-in {
+  display: inline-block;
+  animation: chapter-in 0.7s var(--ease-expo) both;
+}
+@keyframes chapter-in {
+  from {
+    transform: translateY(0.9em);
+    opacity: 0;
+  }
+}
+
+/* ---------- lab controls ---------- */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: color-mix(in oklab, var(--color-bone) 35%, transparent);
+}
+.range::-moz-range-track {
+  height: 1px;
+  background: color-mix(in oklab, var(--color-bone) 35%, transparent);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-top: -0.42rem;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 30%, transparent);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.range::-moz-range-thumb {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent);
+}
+.range:hover::-webkit-slider-thumb,
+.range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 0.45rem color-mix(in oklab, var(--accent) 22%, transparent);
+  transform: scale(1.1);
+}
+.chip {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid color-mix(in oklab, var(--color-bone) 24%, transparent);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--color-bone);
+  cursor: pointer;
+  transition: background 0.4s var(--ease-expo), color 0.4s var(--ease-expo), border-color 0.4s var(--ease-expo);
+}
+.chip:hover {
+  border-color: var(--accent);
+}
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--color-obsidian);
+}
+}
+
+/* ---------- fallback atmosphere when WebGL is unavailable ---------- */
+.fallback-bg {
+  background:
+    radial-gradient(60vmax 60vmax at 72% 38%, color-mix(in oklab, var(--accent) 20%, transparent), transparent 62%),
+    radial-gradient(50vmax 50vmax at 18% 80%, rgb(90 70 120 / 0.12), transparent 60%), var(--color-obsidian);
+  transition: background 1.2s;
+}
+.fallback-ring {
+  position: absolute;
+  right: 8vw;
+  top: 50%;
+  width: min(62vmin, 34rem);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--color-bone) 40%, transparent);
+  box-shadow: 0 0 9rem color-mix(in oklab, var(--accent) 28%, transparent),
+    inset 0 0 6rem color-mix(in oklab, var(--accent) 16%, transparent);
+}
+
+.scroll-cue {
+  animation: cue 2.4s var(--ease-expo) infinite;
+  transform-origin: top;
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  50.01% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* ---------- reduced motion (system setting or the in-page toggle) ---------- */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
